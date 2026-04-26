@@ -1,12 +1,58 @@
 ﻿<Window x:Class="Obuw9.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:m="clr-namespace:Obuw9.Modeli"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Obuw9"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+          FontFamily="Arial"
+  Background="#FFFFFF"
+  WindowStartupLocation="CenterScreen"
+        Title="Католог товаров" Height="600" Width="900">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#7FFF00">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.Column="0" Source="/Icon.png" />
+            <Button Grid.Column="1" Background="#00FA9A" Content="Выход" Click="Vihod" Margin="10,10" Width="100"/>
+
+            <TextBlock Grid.Column="2" x:Name="txtPolzovatel" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <ListView Grid.Row="1" HorizontalContentAlignment="Stretch" Margin="10" x:Name="LvElement" >
+            <ListView.ItemTemplate>
+                <DataTemplate DataType="{x:Type m:Tovar}">
+                    <StackPanel Orientation="Horizontal" Margin="5" Background="{Binding CvetFona}">
+                        <Image Width="100"  Height="100" Source="{Binding PolniyPutKFoto}"/>
+                        <StackPanel Width="600" Margin="5">
+                            <TextBlock Text="{Binding Shapka}" FontSize="16" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Opisanie, StringFormat='Описание товара: {0}'}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Proizvoditel.Nazvanie, StringFormat='Производитель: {0}'}" />
+                            <TextBlock Text="{Binding Postavchik.Nazvanie, StringFormat='Поставщик: {0}'}" />
+                            <TextBlock Text="{Binding Cena, StringFormat='Цена: {0}'}" TextDecorations="Strikethrough" />
+                            <TextBlock Text="{Binding TecuchayaCena, StringFormat='{}{0}'}"  Foreground="Red" />
+                            <TextBlock Text="{Binding EdinicaIzmereniya.Nazvanie, StringFormat='Единица измеренния: {0}'}"  />
+                            <TextBlock Text="{Binding Kolichestvo, StringFormat='Количество на складе: {0}'}"  />
+
+                        </StackPanel>
+                        <StackPanel Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding Skidka, StringFormat='Скидка: {0}%'}"  />
+
+                        </StackPanel>
+                        
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Window>

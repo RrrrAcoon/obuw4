@@ -12,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Obuw9.Modeli;
+using System.Data.Entity;
 
 namespace Obuw9
 {
@@ -20,9 +22,31 @@ namespace Obuw9
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        private Polzovatel _TekuchiyPolzovatel;
+        public MainWindow(Polzovatel polzovatel)
         {
             InitializeComponent();
+            _TekuchiyPolzovatel = polzovatel;
+            txtPolzovatel.Text = _TekuchiyPolzovatel == null ? "Вы вошди как Гость" : $"{_TekuchiyPolzovatel.Fio} ({_TekuchiyPolzovatel.Rol.Nazvanie})";
+            Zagruzka();
+        }
+        private void Zagruzka()
+        {
+            using (var db = new ObuwKontext())
+            {
+                LvElement.ItemsSource = db.Tovari
+                    .Include(t => t.Postavchik)
+                    .Include(t => t.Proizvoditel)
+                    .Include(t => t.Kategoriya)
+                    .Include(t => t.EdinicaIzmereniya)
+                    .ToList();
+            }
+        }
+
+        private void Vihod(object sender, RoutedEventArgs e)
+        {
+            new Login().Show();
+            this.Close();
         }
     }
 }
